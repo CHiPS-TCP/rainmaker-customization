@@ -12,18 +12,24 @@
           {
             "direct": [
               { "variable": "applicationNo", "value": { "path": "$.applicationNo" } },
-              { "variable": "approvalDate", "value": { "path": "$.approvalDate" }, "type": "date" },
+              { "variable": "approvalDate", "value": { "path": "$.auditDetails.lastModifiedTime" }, "type": "date" },
               { "variable": "applicationDate", "value": { "path": "$.auditDetails.createdTime" }, "type": "date" },
-              { "variable": "occupancyInspectionDate", "value": { "path": "$.occupancyDetails.additionalDetails.occupancyInspectionDate" }, "type": "date" },
+              { "variable": "occupancyInspectionDate", "value": { "path": "$.occupancyDetails.additionalDetails.applicationData.additionalDetails.inspectionDate" }, "type": "date" },
               { "variable": "buildingApprovalNo", "value": { "path": "$.occupancyDetails.additionalDetails.linkedApprovalNo" } },
               { "variable": "buildingApprovalDate", "value": { "path": "$.occupancyDetails.additionalDetails.applicationData.approvalDate" }, "type": "date" },
               { "variable": "plinthNo", "value": { "path": "$.plinthNumber" } },
               { "variable": "buildingNo", "value": { "path": "$.buildingNo" } },
+              { "variable": "plotNo", "value": { "path": "$.occupancyDetails.additionalDetails.plotNo" } },
+              { "variable": "khasraNo", "value": { "path": "$.occupancyDetails.additionalDetails.khasraNo" } },
+              { "variable": "landUse", "value": { "path": "$.occupancyDetails.additionalDetails.usage" } },
+              { "variable": "villageName", "value": { "path": "$.occupancyDetails.additionalDetails.village[0].name" } },
+              { "variable": "tehsilName", "value": { "path": "$.occupancyDetails.additionalDetails.tehsil[0].name" } },
+              { "variable": "districtName", "value": { "path": "$.occupancyDetails.additionalDetails.district.name" } },
+              { "variable": "area", "value": { "path": "$.occupancyDetails.additionalDetails.area" } },
               { "variable": "occupancyCompletionDate", "value": { "path": "$.occupancyCompletionDate" }, "type": "date" },
               { "variable": "combinedOwnersName", "value": { "path": "$.combinedOwnersName" } },
-              { "variable": "ownerAddress", "value": { "path": "$.occupancyDetails.additionalDetails.landInfo.owners[0].permanentAddress" } },
               { "variable": "professionalName", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.architectName" } },
-              { "variable": "professionalRegistrationNo", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.licenseNo" } },
+              { "variable": "professionalRegistrationNo", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.architectRegistrationNo" } },
               { "variable": "professionalCategory", "value": { "path": "$.occupancyDetails.additionalDetails.typeOfArchitect" } },
               { "variable": "applicationStatus", "value": { "path": "$.applicationStatus" } },
               { "variable": "status", "value": { "path": "$.status" } },
@@ -35,7 +41,7 @@
                   "type": "string",
                   "scema": [
                     { "variable": "index", "value": "index" },
-                    { "variable": "question", "value": "question" },
+                    { "variable": "question", "value": "question", "localisation": { "required": true, "prefix": "BPA", "module": "rainmaker-common" } },
                     { "variable": "remarks", "value": "remarks" }
                   ]
                 }
@@ -65,7 +71,11 @@
                   { "variable": "headerLine4", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine4" },
                   { "variable": "name_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.nameHindi" },
                   { "variable": "municipality_name_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.municipalityNameHindi" },
-                  { "variable": "officer_desig_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.officerDesigHindi" }
+                  { "variable": "officer_desig_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.officerDesigHindi" },
+                  { "variable": "address", "value": "$.MdmsRes.tenant.tenants[0].address" },
+                  { "variable": "addressHindi", "value": "$.MdmsRes.tenant.tenants[0].addressHindi" },
+                  { "variable": "contactNumber", "value": "$.MdmsRes.tenant.tenants[0].contactNumber" },
+                  { "variable": "emailId", "value": "$.MdmsRes.tenant.tenants[0].emailId" }
                 ]
               }
             ]
