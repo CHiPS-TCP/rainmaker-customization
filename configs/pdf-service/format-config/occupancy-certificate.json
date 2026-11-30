@@ -34,7 +34,7 @@
         ],
         "margin": [0, 0, 0, 12]
       },
-      { "text": [{ "text": "प्रति,\n", "bold": true }, "{{ownerName}}\n{{ownerAddress}}"], "margin": [0, 0, 0, 12] },
+      { "text": [{ "text": "प्रति,\n", "bold": true }, "{{combinedOwnersName}}\n{{ownerAddress}}"], "margin": [0, 0, 0, 12] },
       {
         "text": [
           "भवन अनुज्ञा क्रमांक ", { "text": "{{buildingApprovalNo}}", "bold": true }, " दिनांक ", { "text": "{{buildingApprovalDate}}", "bold": true },

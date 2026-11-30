@@ -20,7 +20,7 @@
               { "variable": "plinthNo", "value": { "path": "$.plinthNumber" } },
               { "variable": "buildingNo", "value": { "path": "$.buildingNo" } },
               { "variable": "occupancyCompletionDate", "value": { "path": "$.occupancyCompletionDate" }, "type": "date" },
-              { "variable": "ownerName", "value": { "path": "$.owners[0].name" } },
+              { "variable": "combinedOwnersName", "value": { "path": "$.combinedOwnersName" } },
               { "variable": "ownerAddress", "value": { "path": "$.occupancyDetails.additionalDetails.landInfo.owners[0].permanentAddress" } },
               { "variable": "professionalName", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.architectName" } },
               { "variable": "professionalRegistrationNo", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.licenseNo" } },
