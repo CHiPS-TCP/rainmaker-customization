@@ -48,6 +48,18 @@
                 "value": { "path": "$.combinedOwnersName" }
               },
               {
+                "variable": "applicationStatus",
+                "value": { "path": "$.applicationStatus" }
+              },
+              {
+                "variable": "status",
+                "value": { "path": "$.status" }
+              },
+              {
+                "variable": "tenantId",
+                "value": { "path": "$.tenantId" }
+              },
+              {
                 "variable": "var_approvalConditions",
                 "value": { "path": "$.approvalConditions[*]" },
                 "type": "array",
@@ -59,6 +71,14 @@
                     { "variable": "remarks", "value": "remarks" }
                   ]
                 }
+              }
+            ]
+          },
+          {
+            "derived": [
+              {
+                "variable": "approvalDecision",
+                "formula": "(\"{{applicationStatus}}\" === \"APPROVED\" || \"{{status}}\" === \"APPROVED\") ? \"अनुज्ञा दी जाती है\" : \"अनुज्ञा नहीं दी जाती है\""
               }
             ]
           },
@@ -90,7 +110,7 @@
             "qrcodeConfig": [
               {
                 "variable": "qrCode",
-                "value": "/digit-ui/citizen/obps/verify-document?module=LAYOUT&applicationNo={{#encodeURIComponent}}{{applicationNo}}{{/encodeURIComponent}}&tenantId={{appTenantId}}"
+                "value": "/digit-ui/citizen/obps/verify-document?module=PLINTH&applicationNo={{#encodeURIComponent}}{{applicationNo}}{{/encodeURIComponent}}&tenantId={{tenantId}}"
               }
             ]
           }
