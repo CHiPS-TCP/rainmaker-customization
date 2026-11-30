@@ -1,0 +1,66 @@
+{
+  "key": "occupancy-notice",
+  "config": {
+    "pageSize": "A4",
+    "pageMargins": [40, 32, 40, 40],
+    "defaultStyle": { "font": "Cambay", "fontSize": 10, "alignment": "justify" },
+    "styles": {
+      "header": { "fontSize": 15, "bold": true, "alignment": "center" },
+      "subHeader": { "fontSize": 11, "bold": true, "alignment": "center" },
+      "label": { "bold": true }
+    },
+    "content": [
+      {
+        "columns": [
+          { "image": "{{logoImage}}", "width": 55, "height": 55, "margin": [0, 0, 8, 0] },
+          {
+            "width": "*",
+            "stack": [
+              { "text": "{{headerLine1}}", "style": "header", "color": "#810c01" },
+              { "text": "{{headerLine2}}", "style": "subHeader" },
+              { "text": "{{headerLine3}}", "style": "subHeader", "fontSize": 9 },
+              { "text": "{{headerLine4}}", "style": "subHeader", "fontSize": 9 }
+            ]
+          },
+          { "image": "{{qrCode}}", "width": 55, "height": 55, "margin": [8, 0, 0, 0] }
+        ]
+      },
+      { "canvas": [{ "type": "line", "x1": 0, "y1": 4, "x2": 515, "y2": 4, "lineColor": "#810c01", "lineWidth": 1 }], "margin": [0, 0, 0, 10] },
+      { "text": "FORM FOR COMPLETION CERTIFICATE AND OCCUPANCY PERMISSION", "style": "header", "fontSize": 12, "margin": [0, 0, 0, 15] },
+      {
+        "text": [
+          "I, ", { "text": "{{professionalName}}", "bold": true }, ", ", { "text": "{{professionalCategory}}", "bold": true },
+          ", hereby certify that the construction/supervision of building no. ", { "text": "{{buildingNo}}", "bold": true },
+          " linked to Plinth No. ", { "text": "{{plinthNo}}", "bold": true }, " has been completed on ", { "text": "{{completionDate}}", "bold": true },
+          " as per permitted plan No. ", { "text": "{{buildingApprovalNo}}", "bold": true }, " dated ", { "text": "{{buildingApprovalDate}}", "bold": true }, "."
+        ],
+        "margin": [0, 0, 0, 10]
+      },
+      {
+        "text": "The construction has been completed to the best of my knowledge and satisfaction. The workmanship and materials have been used in accordance with the sanctioned plan, specifications and applicable rules. No violation of the prescribed conditions or orders has been made during the work.",
+        "margin": [0, 0, 0, 10]
+      },
+      {
+        "text": "The land/building is fit for the purpose for which it has been developed, re-developed or constructed. I also enclose the plan of the building completed in all respects.",
+        "margin": [0, 0, 0, 14]
+      },
+      {
+        "table": {
+          "widths": [175, "*"],
+          "body": [
+            [{ "text": "Name of Professional", "style": "label" }, { "text": "{{professionalName}}" }],
+            [{ "text": "Category", "style": "label" }, { "text": "{{professionalCategory}}" }],
+            [{ "text": "Registration / License No.", "style": "label" }, { "text": "{{professionalRegistrationNo}}" }],
+            [{ "text": "Address", "style": "label" }, { "text": "{{professionalAddress}}" }],
+            [{ "text": "Site Address", "style": "label" }, { "text": "{{siteAddress}}" }],
+            [{ "text": "Applicant", "style": "label" }, { "text": "{{ownerName}}" }]
+          ]
+        },
+        "layout": "lightHorizontalLines",
+        "margin": [0, 0, 0, 20]
+      },
+      { "text": "The above construction/reconstruction/physical change has been completed. It is requested that occupancy permission for the said building be granted.", "margin": [0, 0, 0, 32] },
+      { "text": [{ "text": "Application No.: ", "bold": true }, "{{applicationNo}}", "     ", { "text": "Application Date: ", "bold": true }, "{{applicationDate}}"] }
+    ]
+  }
+}

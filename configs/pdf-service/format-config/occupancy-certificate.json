@@ -1,0 +1,66 @@
+{
+  "key": "occupancy-certificate",
+  "config": {
+    "pageSize": "A4",
+    "pageMargins": [40, 32, 40, 40],
+    "defaultStyle": { "font": "Cambay", "fontSize": 11, "alignment": "justify" },
+    "styles": {
+      "header": { "fontSize": 15, "bold": true, "alignment": "center" },
+      "subHeader": { "fontSize": 11, "bold": true, "alignment": "center" },
+      "label": { "bold": true }
+    },
+    "content": [
+      {
+        "columns": [
+          { "image": "{{logoImage}}", "width": 55, "height": 55, "margin": [0, 0, 8, 0] },
+          {
+            "width": "*",
+            "stack": [
+              { "text": "{{headerLine1}}", "style": "header", "color": "#810c01" },
+              { "text": "{{headerLine2}}", "style": "subHeader" },
+              { "text": "{{headerLine3}}", "style": "subHeader", "fontSize": 9 },
+              { "text": "{{headerLine4}}", "style": "subHeader", "fontSize": 9 }
+            ]
+          },
+          { "image": "{{qrCode}}", "width": 55, "height": 55, "margin": [8, 0, 0, 0] }
+        ]
+      },
+      { "canvas": [{ "type": "line", "x1": 0, "y1": 4, "x2": 515, "y2": 4, "lineColor": "#810c01", "lineWidth": 1 }], "margin": [0, 0, 0, 10] },
+      { "text": "पूर्णता एवं अधिभोग अनुज्ञा", "style": "header", "margin": [0, 0, 0, 12] },
+      {
+        "columns": [
+          { "text": [{ "text": "क्रमांक: ", "bold": true }, "{{applicationNo}}"] },
+          { "text": [{ "text": "दिनांक: ", "bold": true }, "{{approvalDate}}"], "alignment": "right" }
+        ],
+        "margin": [0, 0, 0, 12]
+      },
+      { "text": [{ "text": "प्रति,\n", "bold": true }, "{{ownerName}}\n{{ownerAddress}}"], "margin": [0, 0, 0, 12] },
+      {
+        "text": [
+          "भवन अनुज्ञा क्रमांक ", { "text": "{{buildingApprovalNo}}", "bold": true }, " दिनांक ", { "text": "{{buildingApprovalDate}}", "bold": true },
+          " के अंतर्गत निर्मित भवन का स्थल निरीक्षण दिनांक ", { "text": "{{occupancyInspectionDate}}", "bold": true },
+          " को किया गया। भवन क्रमांक ", { "text": "{{buildingNo}}", "bold": true }, " / प्लिंथ क्रमांक ", { "text": "{{plinthNo}}", "bold": true },
+          " के संबंध में प्रस्तुत पूर्णता प्रमाण-पत्र का परीक्षण किया गया है।"
+        ],
+        "margin": [0, 0, 0, 10]
+      },
+      {
+        "text": [
+          "पंजीकृत ", { "text": "{{professionalCategory}}", "bold": true }, " श्री/सुश्री ", { "text": "{{professionalName}}", "bold": true },
+          " (पंजीयन क्रमांक {{professionalRegistrationNo}}) द्वारा प्रदत्त प्रमाण-पत्र के आधार पर उक्त भवन के लिए ",
+          { "text": "{{approvalDecision}}", "bold": true }, "।"
+        ],
+        "margin": [0, 0, 0, 12]
+      },
+      { "text": [{ "text": "पूर्णता दिनांक: ", "bold": true }, "{{occupancyCompletionDate}}"], "margin": [0, 0, 0, 24] },
+      {
+        "stack": [
+          { "text": "{{officer_desig_hindi}}", "bold": true },
+          { "text": "नगर तथा ग्राम निवेश विभाग" },
+          { "text": "{{name_hindi}} {{municipality_name_hindi}}" }
+        ],
+        "alignment": "right"
+      }
+    ]
+  }
+}

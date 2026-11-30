@@ -1,0 +1,58 @@
+{
+  "key": "occupancy-notice",
+  "DataConfigs": {
+    "serviceName": "rainmaker-occupancy",
+    "version": "1.0.0",
+    "baseKeyPath": "$.Occupancy.*",
+    "entityIdPath": "$.applicationNo",
+    "isCommonTableBorderRequired": true,
+    "mappings": [
+      {
+        "mappings": [
+          {
+            "direct": [
+              { "variable": "applicationNo", "value": { "path": "$.applicationNo" } },
+              { "variable": "applicationDate", "value": { "path": "$.auditDetails.createdTime" }, "type": "date" },
+              { "variable": "buildingApprovalNo", "value": { "path": "$.occupancyDetails.additionalDetails.linkedApprovalNo" } },
+              { "variable": "buildingApprovalDate", "value": { "path": "$.occupancyDetails.additionalDetails.applicationData.approvalDate" }, "type": "date" },
+              { "variable": "buildingNo", "value": { "path": "$.buildingNo" } },
+              { "variable": "plinthNo", "value": { "path": "$.plinthNumber" } },
+              { "variable": "completionDate", "value": { "path": "$.occupancyCompletionDate" }, "type": "date" },
+              { "variable": "ownerName", "value": { "path": "$.owners[0].name" } },
+              { "variable": "professionalCategory", "value": { "path": "$.occupancyDetails.additionalDetails.typeOfArchitect" } },
+              { "variable": "professionalName", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.architectName" } },
+              { "variable": "professionalRegistrationNo", "value": { "path": "$.occupancyDetails.additionalDetails.professionalDetails.licenseNo" } },
+              { "variable": "professionalAddress", "value": { "path": "$.occupancyDetails.additionalDetails.stakeholderAddress" } },
+              { "variable": "siteAddress", "value": { "path": "$.occupancyDetails.additionalDetails.applicationData.landInfo.address.locality.name" } },
+              { "variable": "tenantId", "value": { "path": "$.tenantId" } }
+            ]
+          },
+          {
+            "externalAPI": [
+              {
+                "path": "http://egov-mdms-service:8080/egov-mdms-service/v1/_get",
+                "queryParam": "moduleName=tenant&masterName=tenants&tenantId=cg&filter=%5B?(@.code=='{$.tenantId}')%5D",
+                "apiRequest": null,
+                "responseMapping": [
+                  { "variable": "logoImage", "value": "$.MdmsRes.tenant.tenants[0].logoId", "type": "image" },
+                  { "variable": "headerLine1", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine1" },
+                  { "variable": "headerLine2", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine2" },
+                  { "variable": "headerLine3", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine3" },
+                  { "variable": "headerLine4", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine4" }
+                ]
+              }
+            ]
+          },
+          {
+            "qrcodeConfig": [
+              {
+                "variable": "qrCode",
+                "value": "/digit-ui/citizen/obps/verify-document?module=OCCUPANCY&applicationNo={{#encodeURIComponent}}{{applicationNo}}{{/encodeURIComponent}}&tenantId={{tenantId}}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
