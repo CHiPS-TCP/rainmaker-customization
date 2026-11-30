@@ -310,11 +310,10 @@
         "table": {
           "widths": [
             "auto",
-            "*",
-            "auto"
+            "*"
           ],
           "body": [
-            "{{#var_approvalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" },{ \"text\": \"{{question}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" },{ \"text\": \"{{remarks}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" }]{{/var_approvalConditions}}"
+            "{{#var_approvalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{question}}{{#remarks}}\\n• {{remarks}}{{/remarks}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_approvalConditions}}"
           ]
         },
         "layout": "noBorders",
