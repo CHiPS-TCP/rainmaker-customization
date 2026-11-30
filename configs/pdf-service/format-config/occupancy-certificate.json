@@ -52,12 +52,22 @@
         ],
         "margin": [0, 0, 0, 12]
       },
+      {
+        "table": {
+          "widths": ["auto", "*", "auto"],
+          "body": [
+            "{{#var_approvalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" },{ \"text\": \"{{question}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" },{ \"text\": \"{{remarks}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\" }]{{/var_approvalConditions}}"
+          ]
+        },
+        "layout": "noBorders",
+        "margin": [0, 0, 0, 12]
+      },
       { "text": [{ "text": "पूर्णता दिनांक: ", "bold": true }, "{{occupancyCompletionDate}}"], "margin": [0, 0, 0, 24] },
       {
         "stack": [
           { "text": "{{officer_desig_hindi}}", "bold": true },
-          { "text": "नगर तथा ग्राम निवेश विभाग" },
-          { "text": "{{name_hindi}} {{municipality_name_hindi}}" }
+          { "text": "नगर तथा ग्राम निवेश," },
+          { "text": "{{municipality_name_hindi}}" }
         ],
         "alignment": "right"
       }

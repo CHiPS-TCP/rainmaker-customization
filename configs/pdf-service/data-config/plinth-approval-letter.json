@@ -94,6 +94,7 @@
                   { "variable": "contactNumber", "value": "$.MdmsRes.tenant.tenants[0].contactNumber" },
                   { "variable": "emailId", "value": "$.MdmsRes.tenant.tenants[0].emailId" },
                   { "variable": "name_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.nameHindi" },
+                  { "variable": "municipality_name_hindi", "value": "$.MdmsRes.tenant.tenants[0].city.municipalityNameHindi" },
                   { "variable": "headerLine1", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine1" },
                   { "variable": "headerLine2", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine2" },
                   { "variable": "headerLine3", "value": "$.MdmsRes.tenant.tenants[0].city.headerLine3" },

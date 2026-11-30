@@ -27,6 +27,19 @@
               { "variable": "professionalCategory", "value": { "path": "$.occupancyDetails.additionalDetails.typeOfArchitect" } },
               { "variable": "applicationStatus", "value": { "path": "$.applicationStatus" } },
               { "variable": "status", "value": { "path": "$.status" } },
+              {
+                "variable": "var_approvalConditions",
+                "value": { "path": "$.approvalConditions[*]" },
+                "type": "array",
+                "format": {
+                  "type": "string",
+                  "scema": [
+                    { "variable": "index", "value": "index" },
+                    { "variable": "question", "value": "question" },
+                    { "variable": "remarks", "value": "remarks" }
+                  ]
+                }
+              },
               { "variable": "tenantId", "value": { "path": "$.tenantId" } }
             ]
           },
