@@ -10,22 +10,6 @@
       "label": { "bold": true }
     },
     "content": [
-      {
-        "columns": [
-          { "image": "{{logoImage}}", "width": 55, "height": 55, "margin": [0, 0, 8, 0] },
-          {
-            "width": "*",
-            "stack": [
-              { "text": "{{headerLine1}}", "style": "header", "color": "#810c01" },
-              { "text": "{{headerLine2}}", "style": "subHeader" },
-              { "text": "{{headerLine3}}", "style": "subHeader", "fontSize": 9 },
-              { "text": "{{headerLine4}}", "style": "subHeader", "fontSize": 9 }
-            ]
-          },
-          { "image": "{{qrCode}}", "width": 55, "height": 55, "margin": [8, 0, 0, 0] }
-        ]
-      },
-      { "canvas": [{ "type": "line", "x1": 0, "y1": 4, "x2": 515, "y2": 4, "lineColor": "#810c01", "lineWidth": 1 }], "margin": [0, 0, 0, 10] },
       { "text": "FORM FOR COMPLETION CERTIFICATE AND OCCUPANCY PERMISSION", "style": "header", "fontSize": 12, "margin": [0, 0, 0, 15] },
       {
         "text": [
@@ -59,8 +43,7 @@
         "layout": "lightHorizontalLines",
         "margin": [0, 0, 0, 20]
       },
-      { "text": "The above construction/reconstruction/physical change has been completed. It is requested that occupancy permission for the said building be granted.", "margin": [0, 0, 0, 32] },
-      { "text": [{ "text": "Application No.: ", "bold": true }, "{{applicationNo}}", "     ", { "text": "Application Date: ", "bold": true }, "{{applicationDate}}"] }
+      { "text": "The above construction/reconstruction/physical change has been completed. It is requested that occupancy permission for the said building be granted.", "margin": [0, 0, 0, 32] }
     ]
   }
 }
