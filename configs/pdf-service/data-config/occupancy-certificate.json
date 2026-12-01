@@ -41,7 +41,7 @@
                   "type": "string",
                   "scema": [
                     { "variable": "index", "value": "index" },
-                    { "variable": "question", "value": "question", "localisation": { "required": true, "prefix": "BPA", "module": "rainmaker-common" } },
+                    { "variable": "question", "value": "question", "localisation": { "required": true, "prefix": null, "module": "rainmaker-common" } },
                     { "variable": "remarks", "value": "remarks" }
                   ]
                 }

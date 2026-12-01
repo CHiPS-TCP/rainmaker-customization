@@ -67,7 +67,7 @@
                   "type": "string",
                   "scema": [
                     { "variable": "index", "value": "index" },
-                    { "variable": "question", "value": "question" },
+                    { "variable": "question", "value": "question" , "localisation": { "required": true, "prefix": null, "module": "rainmaker-common" } },
                     { "variable": "remarks", "value": "remarks" }
                   ]
                 }
