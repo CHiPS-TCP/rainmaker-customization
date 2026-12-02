@@ -63,7 +63,7 @@ ReportDefinitions:
               TO_TIMESTAMP(sub.submission_time / 1000.0) AT TIME ZONE 'Asia/Kolkata',
               'DD-Mon-YYYY HH24:MI'
           ) AS submission_date_to_office,
-          l.applicationstatus AS current_status
+          REPLACE(l.applicationstatus, '_', ' ') AS current_status
       FROM eg_layout l
       LEFT JOIN eg_layout_details d 
           ON d.layoutid = l.id
