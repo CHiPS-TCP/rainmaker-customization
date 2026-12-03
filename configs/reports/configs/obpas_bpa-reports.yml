@@ -87,3 +87,111 @@ ReportDefinitions:
         )
         AND (b.additionaldetails::text NOT LIKE '%ismigrationtrue%' OR b.additionaldetails IS NULL)
     orderby: ORDER BY b.tenantid ASC, sub.submission_time DESC
+  
+
+
+
+  - reportName: BPAPendencyReport
+    summary: BPA Pendency Report
+    version: 1.0.0
+    moduleName: rainmaker-obpas_bpa
+    additionalConfig:
+      print:
+        pdfPageSize: A4
+    sourceColumns:
+      - name: file_number
+        label: Application No.
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: regional_office_name
+        label: Location
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: current_status
+        label: Application Status
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: ltp_name
+        label: LTP Name
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: pending_duration
+        label: Current stage pendency duration
+        type: string
+        source: obpas_bpa
+        total: false
+    searchParams:
+      - name: regionalOffice
+        label: Regional Office / ULB
+        type: singlevaluelist
+        pattern: http://egov-mdms-service:8080/egov-mdms-service/v1/_get?tenantId=$tenantid&moduleName=tenant&masterName=tenants|$.MdmsRes.tenant.tenants.*.code|$.MdmsRes.tenant.tenants.*.name
+        source: obpas_bpa
+        wrapper: true
+        isMandatory: false
+        searchClause: AND b.tenantid = $regionalOffice
+      - name: location
+        label: Location
+        type: string
+        source: obpas_bpa
+        isMandatory: false
+        searchClause: AND (SPLIT_PART(b.tenantid, '.', 2) ILIKE CONCAT('%', $location, '%') OR b.additionaldetails::text ILIKE CONCAT('%', $location, '%'))
+      - name: fromDate
+        label: From Date
+        type: epoch
+        source: obpas_bpa
+        isMandatory: false
+        searchClause: AND b.createdtime >= $fromDate
+      - name: toDate
+        label: To Date
+        type: epoch
+        source: obpas_bpa
+        isMandatory: false
+        searchClause: AND b.createdtime <= $toDate
+    query: >
+      SELECT 
+          b.applicationno AS file_number,
+          INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' ')) AS regional_office_name,
+          REPLACE(b.status, '_', ' ') AS current_status,
+          COALESCE(
+              NULLIF(TRIM(b.additionaldetails->'applicationDetails'->>'professionalName'), ''),
+              NULLIF(TRIM(b.additionaldetails->>'architectName'), ''),
+              'N/A'
+          ) AS ltp_name,
+          CONCAT(
+              FLOOR(
+                  EXTRACT(EPOCH FROM (
+                      NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0)
+                  )) / 86400
+              )::INT,
+              ' Days'
+          ) AS pending_duration
+      FROM eg_bpa_buildingplan b
+      LEFT JOIN (
+          SELECT 
+              wf.businessid,
+              s.applicationstatus,
+              MAX(wf.createdtime) AS stage_entered_time
+          FROM eg_wf_processinstance_v2 wf
+          JOIN eg_wf_state_v2 s 
+              ON s.uuid = wf.status
+          WHERE wf.businessid LIKE '%BP1%'
+          GROUP BY wf.businessid, s.applicationstatus
+      ) curr_stage 
+          ON curr_stage.businessid = b.applicationno
+         AND curr_stage.applicationstatus = b.status
+      WHERE b.applicationno LIKE '%BP1%'
+        AND b.tenantid != 'cg.testing'
+        AND b.status NOT IN (
+            'CITIZEN_APPROVAL_INPROCESS',
+            'INITIATED',
+            'INPROGRESS',
+            'PENDING_APPLICATION_FEE',
+            'APPROVED',
+            'REJECTED'
+        )
+        AND (b.additionaldetails::text NOT LIKE '%ismigrationtrue%' OR b.additionaldetails IS NULL)
+    orderby: ORDER BY INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' ')) ASC, FLOOR(EXTRACT(EPOCH FROM (NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0))) / 86400) DESC
