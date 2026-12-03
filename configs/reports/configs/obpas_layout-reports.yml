@@ -63,7 +63,7 @@ ReportDefinitions:
               TO_TIMESTAMP(sub.submission_time / 1000.0) AT TIME ZONE 'Asia/Kolkata',
               'DD-Mon-YYYY HH24:MI'
           ) AS submission_date_to_office,
-          REPLACE(l.applicationstatus, '_', ' ') AS current_status
+          INITCAP(REPLACE(l.applicationstatus, '_', ' ')) AS current_status
       FROM eg_layout l
       LEFT JOIN eg_layout_details d 
           ON d.layoutid = l.id
@@ -155,14 +155,44 @@ ReportDefinitions:
         isMandatory: false
         searchClause: AND l.createdtime <= $toDate
     query: >
+      WITH prof_by_uuid AS (
+          SELECT DISTINCT ON (target_uuid)
+              target_uuid,
+              plain_name
+          FROM (
+              SELECT 
+                  COALESCE(
+                      NULLIF(TRIM(d.additionaldetails->'applicationDetails'->>'professionaluuid'), ''),
+                      d.createdby
+                  ) AS target_uuid,
+                  COALESCE(
+                      NULLIF(TRIM(d.additionaldetails->'applicationDetails'->>'professionalName'), ''),
+                      NULLIF(TRIM(d.additionaldetails->>'architectName'), '')
+                  ) AS plain_name
+              FROM eg_layout_details d
+          ) sub
+          WHERE target_uuid IS NOT NULL
+            AND plain_name IS NOT NULL
+      ),
+      curr_stage AS (
+          SELECT 
+              wf.businessid,
+              s.applicationstatus,
+              MAX(wf.createdtime) AS stage_entered_time
+          FROM eg_wf_processinstance_v2 wf
+          JOIN eg_wf_state_v2 s 
+              ON s.uuid = wf.status
+          WHERE wf.businessid LIKE '%PL1%'
+          GROUP BY wf.businessid, s.applicationstatus
+      )
       SELECT 
           l.applicationno AS file_number,
           INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' ')) AS regional_office_name,
-          REPLACE(l.applicationstatus, '_', ' ') AS current_status,
+          INITCAP(REPLACE(l.applicationstatus, '_', ' ')) AS current_status,
           COALESCE(
               NULLIF(TRIM(d.additionaldetails->'applicationDetails'->>'professionalName'), ''),
               NULLIF(TRIM(d.additionaldetails->>'architectName'), ''),
-              NULLIF(TRIM(u.name), ''),
+              p_uuid.plain_name,
               'N/A'
           ) AS ltp_name,
           CONCAT(
@@ -176,22 +206,12 @@ ReportDefinitions:
       FROM eg_layout l
       LEFT JOIN eg_layout_details d 
           ON d.layoutid = l.id
-      LEFT JOIN eg_user u 
-          ON u.uuid = COALESCE(
+      LEFT JOIN prof_by_uuid p_uuid 
+          ON p_uuid.target_uuid = COALESCE(
               NULLIF(TRIM(d.additionaldetails->'applicationDetails'->>'professionaluuid'), ''),
               l.createdby
           )
-      LEFT JOIN (
-          SELECT 
-              wf.businessid,
-              s.applicationstatus,
-              MAX(wf.createdtime) AS stage_entered_time
-          FROM eg_wf_processinstance_v2 wf
-          JOIN eg_wf_state_v2 s 
-              ON s.uuid = wf.status
-          WHERE wf.businessid LIKE '%PL1%'
-          GROUP BY wf.businessid, s.applicationstatus
-      ) curr_stage 
+      LEFT JOIN curr_stage 
           ON curr_stage.businessid = l.applicationno
          AND curr_stage.applicationstatus = l.applicationstatus
       WHERE l.applicationno LIKE '%PL1%'
@@ -205,4 +225,4 @@ ReportDefinitions:
             'REJECTED'
         )
         AND (d.additionaldetails::text NOT LIKE '%ismigrationtrue%' OR d.additionaldetails IS NULL)
-    orderby: ORDER BY INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' ')) ASC, FLOOR(EXTRACT(EPOCH FROM (NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, l.lastmodifiedtime) / 1000.0))) / 86400) DESC  
+    orderby: ORDER BY INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' ')) ASC, FLOOR(EXTRACT(EPOCH FROM (NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, l.lastmodifiedtime) / 1000.0))) / 86400) DESC
