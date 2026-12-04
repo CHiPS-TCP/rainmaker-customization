@@ -61,7 +61,7 @@ ReportDefinitions:
           INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' ')) AS regional_office_name,
           TO_CHAR(
               TO_TIMESTAMP(sub.submission_time / 1000.0) AT TIME ZONE 'Asia/Kolkata',
-              'DD-Mon-YYYY HH24:MI'
+              'DD-Mon-YYYY'
           ) AS submission_date_to_office,
           INITCAP(REPLACE(l.applicationstatus, '_', ' ')) AS current_status
       FROM eg_layout l
