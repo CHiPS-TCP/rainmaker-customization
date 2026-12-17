@@ -94,11 +94,25 @@
                       "value": "question",
                       "localisation": {
                         "required": true,
-                        "prefix": "BPA",
+                        "prefix": null,
                         "module": "rainmaker-common"
                       }
                     },
                     { "variable": "remarks", "value": "remarks" },
+                    { "variable": "index", "value": "index" }
+                  ]
+                }
+              },
+              {
+                "variable": "var_additionalConditions",
+                "value": {
+                  "path": "$.additionalDetails.additionalConditions[*]"
+                },
+                "type": "array",
+                "format": {
+                  "type": "string",
+                  "scema": [
+                    { "variable": "text", "value": "text" },
                     { "variable": "index", "value": "index" }
                   ]
                 }
@@ -267,6 +281,18 @@
                 "variable": "primaryOwnerAddresspincode",
                 "value": {
                   "path": "$.landInfo.owners[0].permanentPinCode"
+                }
+              },
+              {
+                "variable": "recipientAddress",
+                "value": {
+                  "path": "$.additionalDetails.recipientAddress"
+                }
+              },
+              {
+                "variable": "hasRecipientAddress",
+                "value": {
+                  "path": "$.additionalDetails.hasRecipientAddress"
                 }
               },
               {
@@ -612,19 +638,19 @@
               {
                 "variable": "roadWideningArea",
                 "value": {
-                  "path": "$.edcrDetail[0].planDetail.plot.roadWideningArea"
+                  "path": "$.additionalDetails.roadWideningArea"
                 }
               },
               {
                 "variable": "roadWidth",
                 "value": {
-                  "path": "$.edcrDetail[0].planDetail.planInformation.roadWidth"
+                  "path": "$.additionalDetails.roadWidth"
                 }
               },
               {
                 "variable": "groundCoverage",
                 "value": {
-                  "path": "$.edcrDetail[0].planDetail.reportOutput.scrutinyDetails[?(@.heading == 'Ground Coverage')].detail[0].Provided"
+                  "path": "$.additionalDetails.groundCoverage"
                 }
               },
               {
@@ -870,7 +896,7 @@
               {
                 "variable": "BPA_TERMS12",
                 "value": {
-                  "path": "BPA_PDF_TERMS11"
+                  "path": "BPA_PDF_TERMS12"
                 },
                 "type": "label",
                 "localisation": {
@@ -1009,7 +1035,7 @@
               {
                 "variable": "far",
                 "value": {
-                  "path": "$.additionalDetails.farDetails.providedFar"
+                  "path": "$.additionalDetails.far"
                 }
               },
               {
@@ -1456,7 +1482,7 @@
               {
                 "variable": "khasraNumber",
                 "value": {
-                  "path": "$.additionalDetails.khasraNumber"
+                  "path": "$.additionalDetails.khasraNo"
                 }
               },
               {
@@ -1551,11 +1577,11 @@
                   },
                   {
                     "variable": "regionalOfficeAddress",
-                    "value": "$.MdmsRes.tenant.tenants[0].regionalOfficeAddress"
+                    "value": "$.MdmsRes.tenant.tenants[0].address"
                   },
                   {
                     "variable": "regionalOfficeAddressHindi",
-                    "value": "$.MdmsRes.tenant.tenants[0].regionalOfficeAddressHindi"
+                    "value": "$.MdmsRes.tenant.tenants[0].addressHindi"
                   },
                   {
                     "variable": "contactNumber",
@@ -1616,6 +1642,22 @@
                   {
                     "variable": "ulbGrade",
                     "value": "$.MdmsRes.tenant.tenants[0].city.ulbGrade"
+                  },
+                  {
+                    "variable": "headerLine1",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.headerLine1"
+                  },
+                  {
+                    "variable": "headerLine2",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.headerLine2"
+                  },
+                  {
+                    "variable": "headerLine3",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.headerLine3"
+                  },
+                  {
+                    "variable": "headerLine4",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.headerLine4"
                   }
                 ]
               }

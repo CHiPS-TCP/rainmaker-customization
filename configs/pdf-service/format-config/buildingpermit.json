@@ -30,7 +30,7 @@
           {
             "stack": [
               {
-                "text": "{{joint_officer_desig_hindi}} , {{municipality_name_hindi}}, ",
+                "text": "{{headerLine1}}",
                 "style": "sub-header",
                 "alignment": "center",
                 "margin": [-10, 3, 0, 0],
@@ -39,7 +39,7 @@
                 "color": "#810c01"
               },
               {
-                "text": "{{regional_office_name_hindi}} ",
+                "text": "{{headerLine2}}",
                 "style": "header",
                 "alignment": "center",
                 "fontSize": 18,
@@ -47,7 +47,15 @@
                 "bold": true
               },
               {
-                "text": "{{joint_officer_desig}} of {{logo_header}}, Raipur Regional-C.G.",
+                "text": "{{headerLine3}}",
+                "style": "header",
+                "alignment": "center",
+                "fontSize": 12,
+                "bold": true,
+                "color": "black"
+              },
+              {
+                "text": "{{headerLine4}}",
                 "style": "header",
                 "alignment": "center",
                 "fontSize": 12,
@@ -148,7 +156,7 @@
             "margin": [20, 0, 0, 0]
           },
           {
-            "text": "{{primaryOwnerAddress}}, {{primaryOwnerAddresspincode}}",
+            "text": "{{recipientAddress}}",
             "margin": [20, 0, 0, 0]
           }
         ],
@@ -246,13 +254,23 @@
       },
       {
         "table": {
-          "widths": ["auto", "auto", "auto"],
+          "widths": [20, "*"],
           "body": [
-            "{{#var_approvalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{question}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{remarks}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_approvalConditions}}"
+            "{{#var_approvalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{question}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_approvalConditions}}"
           ]
         },
         "layout": "noBorders",
         "margin": [0, 0, 0, 10]
+      },
+      {
+        "table": {
+          "widths": [20, "*"],
+          "body": [
+            "{{#var_additionalConditions}}[{ \"text\": \"\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{index}}. {{text}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_additionalConditions}}"
+          ]
+        },
+        "layout": "noBorders",
+        "margin": [20, -8, 0, 10]
       },
 
       {
@@ -276,16 +294,16 @@
           {
             "id": "dsc-seal-director",
             "stack": [
-              { "text": "संयुक संचालक", "bold": true, "margin": [0, 0, 30, 0] },
+              { "text": "संयुक्त संचालक", "bold": true, "margin": [0, 0, 0, 0] },
               { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
               {
                 "text": " Raipur Regional, (छ.ग.)",
-                "margin": [0, 0, 10, 0]
+                "margin": [0, 0, 0, 0]
               }
             ],
             "width": "*",
             "alignment": "right",
-            "margin": [0, 0, 5, 0]
+            "margin": [0, 0, 0, 0]
           }
         ]
       },
@@ -310,16 +328,16 @@
       {
         "id": "dsc-seal-joint-director",
         "stack": [
-          { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 30, 0] },
+          { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 0, 0] },
           { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
           {
-            "text": "{{name_hindi}} {{municipality_name_hindi}}",
+            "text": "{{municipality_name_hindi}}",
             "margin": [0, 0, 0, 0]
           }
         ],
         "width": "*",
         "alignment": "right",
-        "margin": [0, 0, 30, 0]
+        "margin": [0, 0, 0, 0]
       }
     ]
   }
