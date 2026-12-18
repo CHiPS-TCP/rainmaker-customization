@@ -24,6 +24,12 @@
                 }
               },
               {
+                "variable": "approvalNo",
+                "value": {
+                  "path": "$.approvalNo"
+                }
+              },
+              {
                 "variable": "planPermissionNo",
                 "value": {
                   "path": "$.approvalNo"

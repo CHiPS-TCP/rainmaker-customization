@@ -130,7 +130,9 @@
             "text": [
               { "text": "क्रमांक ", "bold": true },
               {
-                "text": "{{planPermissionNo}}"
+                "text": "{{approvalNo}}",
+                "decoration": "underline",
+                "decorationStyle": "dotted"
               }
             ],
             "alignment": "left"
@@ -266,11 +268,11 @@
         "table": {
           "widths": [20, "*"],
           "body": [
-            "{{#var_additionalConditions}}[{ \"text\": \"\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{index}}. {{text}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_additionalConditions}}"
+            "{{#var_additionalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{text}}\", \"style\": \"receipt-table-value\", \"alignment\": \"left\", \"margin\": [5, 0, 0, 0] }]{{/var_additionalConditions}}"
           ]
         },
         "layout": "noBorders",
-        "margin": [20, -8, 0, 10]
+        "margin": [0, -8, 0, 10]
       },
 
       {
