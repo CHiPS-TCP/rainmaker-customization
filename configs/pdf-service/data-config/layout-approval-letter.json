@@ -265,6 +265,12 @@
                 }
               },
               {
+                "variable": "submissionDateEpoch",
+                "value": {
+                  "path": "$.applicationData.layoutDetails.additionalDetails.submissionDate"
+                }
+              },
+              {
                 "variable": "combinedOwnersName",
                 "value": {
                   "path": "$.applicationData.combinedOwnersName"
@@ -888,6 +894,13 @@
                 "formula": "{{epoch}}",
                 "timezone": "Asia/Kolkata",
                 "format": "HH:mm"
+              },
+              {
+                "variable": "submissionDateFormatted",
+                "type": "date",
+                "formula": "{{submissionDateEpoch}}",
+                "timezone": "Asia/Kolkata",
+                "format": "DD MMMM, YYYY"
               }
             ]
           },

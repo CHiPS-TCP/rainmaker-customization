@@ -191,7 +191,7 @@
               {
                 "variable": "submissionDateEpoch",
                 "value": {
-                  "path": "$.applicationDate"
+                  "path": "$.additionalDetails.submissionDate"
                 }
               },
               {
