@@ -296,7 +296,7 @@
           {
             "id": "dsc-seal-director",
             "stack": [
-              { "text": "संयुक्त संचालक / उप संचालक / सहायक संचालक", "bold": true, "margin": [0, 0, 0, 0] },
+              { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 0, 0] },
               { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
               {
                 "text": " {{municipality_name_hindi}}, {{name_hindi_seal}} (छ.ग.)",
@@ -330,7 +330,7 @@
       {
         "id": "dsc-seal-joint-director",
         "stack": [
-          { "text": "संयुक्त संचालक / उप संचालक / सहायक संचालक", "bold": true, "margin": [0, 0, 0, 0] },
+          { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 0, 0] },
           { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
           {
             "text": "{{municipality_name_hindi}} , {{name_hindi_seal}} (छ.ग.)",
