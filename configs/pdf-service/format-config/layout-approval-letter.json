@@ -237,7 +237,7 @@
           },
           { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
           {
-            "text": "{{municipality_name_hindi}}",
+            "text": "{{municipality_name_hindi}}, {{name_hindi_seal}} (छ.ग.)",
             "margin": [10, 0, 0, 0]
           },
           {
@@ -289,7 +289,7 @@
           },
           { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
           {
-            "text": "{{municipality_name_hindi}}",
+            "text": "{{municipality_name_hindi}} , {{name_hindi_seal}} (छ.ग.)",
             "margin": [10, 0, 0, 0]
           }
         ],

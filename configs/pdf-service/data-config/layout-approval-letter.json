@@ -851,6 +851,10 @@
                     "value": "$.MdmsRes.tenant.tenants[0].city.municipalityNameHindi"
                   },
                   {
+                    "variable": "name_hindi_seal",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.nameHindiSeal"
+                  },
+                  {
                     "variable": "municipality_name",
                     "value": "$.MdmsRes.tenant.tenants[0].city.municipalityName"
                   },
