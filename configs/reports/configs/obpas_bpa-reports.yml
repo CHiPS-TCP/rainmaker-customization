@@ -162,11 +162,15 @@ ReportDefinitions:
               'N/A'
           ) AS ltp_name,
           CONCAT(
-              FLOOR(
-                  EXTRACT(EPOCH FROM (
-                      NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0)
-                  )) / 86400
-              )::INT,
+              (
+                  SELECT COUNT(*)
+                  FROM generate_series(
+                      (TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0) AT TIME ZONE 'Asia/Kolkata')::date,
+                      (NOW() AT TIME ZONE 'Asia/Kolkata')::date,
+                      INTERVAL '1 day'
+                  ) AS d
+                  WHERE EXTRACT(ISODOW FROM d) < 6
+              ),
               ' Days'
           ) AS pending_duration
       FROM eg_bpa_buildingplan b
@@ -194,4 +198,4 @@ ReportDefinitions:
             'REJECTED'
         )
         AND (b.additionaldetails::text NOT LIKE '%ismigrationtrue%' OR b.additionaldetails IS NULL)
-    orderby: ORDER BY INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' ')) ASC, FLOOR(EXTRACT(EPOCH FROM (NOW() - TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0))) / 86400) DESC
+    orderby: ORDER BY INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' ')) ASC, (SELECT COUNT(*) FROM generate_series((TO_TIMESTAMP(COALESCE(curr_stage.stage_entered_time, b.lastmodifiedtime) / 1000.0) AT TIME ZONE 'Asia/Kolkata')::date, (NOW() AT TIME ZONE 'Asia/Kolkata')::date, INTERVAL '1 day') AS d WHERE EXTRACT(ISODOW FROM d) < 6) DESC
