@@ -231,7 +231,7 @@
               {
                 "variable": "epoch",
                 "value": {
-                  "path": "$.applicationData.auditDetails.lastModifiedTime"
+                  "path": "$.applicationData.applicationData.auditDetails.lastModifiedTime"
                 }
               },
               {
