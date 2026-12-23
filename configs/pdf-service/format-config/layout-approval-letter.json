@@ -228,6 +228,10 @@
         "margin": [0, 0, 0, 10]
       },
       {
+        "text": "संलग्न :- अभिन्यास की एक प्रति।",
+        "bold": true
+      },
+      {
         "id": "dsc-seal-joint-director",
         "stack": [
           {
@@ -278,6 +282,10 @@
         },
         "layout": "noBorders",
         "margin": [0, 0, 0, 10]
+      },
+      {
+        "text": "संलग्न :- अभिन्यास की एक प्रति।",
+        "bold": true
       },
       {
         "id": "dsc-seal-director",
