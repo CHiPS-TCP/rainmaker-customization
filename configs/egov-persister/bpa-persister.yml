@@ -28,7 +28,7 @@ serviceMaps:
             - jsonPath: $.BPA.auditDetails.lastModifiedTime
 
 
-        - query: INSERT INTO eg_bpa_document(id, documenttype, fileStoreId, buildingplanid, documentuid, additionalDetails, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO eg_bpa_document(id, documenttype, fileStoreId, buildingplanid, documentuid, additionalDetails, status, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: BPA.documents.*
           jsonMaps:
             - jsonPath: $.BPA.documents.*.id
@@ -39,6 +39,7 @@ serviceMaps:
             - jsonPath: $.BPA.documents.*.additionalDetails
               type: JSON
               dbType: JSONB
+            - jsonPath: $.BPA.documents.*.status
             - jsonPath: $.BPA.auditDetails.createdBy
             - jsonPath: $.BPA.auditDetails.lastModifiedBy
             - jsonPath: $.BPA.auditDetails.createdTime
@@ -77,7 +78,7 @@ serviceMaps:
           jsonMaps:
             - jsonPath: $.BPA.id
 
-        - query: INSERT INTO eg_bpa_document(id, documenttype, fileStoreId, buildingplanid, documentuid, additionalDetails, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = ?, fileStoreId = ?, additionalDetails = ?, lastmodifiedby = ?, lastmodifiedtime = ?;
+        - query: INSERT INTO eg_bpa_document(id, documenttype, fileStoreId, buildingplanid, documentuid, additionalDetails, status, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = ?, fileStoreId = ?, additionalDetails = ?, status = ?, lastmodifiedby = ?, lastmodifiedtime = ?;
           basePath: BPA.documents.*
           jsonMaps:
             - jsonPath: $.BPA.documents.*.id
@@ -88,6 +89,7 @@ serviceMaps:
             - jsonPath: $.BPA.documents.*.additionalDetails
               type: JSON
               dbType: JSONB
+            - jsonPath: $.BPA.documents.*.status
             - jsonPath: $.BPA.auditDetails.createdBy
             - jsonPath: $.BPA.auditDetails.lastModifiedBy
             - jsonPath: $.BPA.auditDetails.createdTime
@@ -97,6 +99,7 @@ serviceMaps:
             - jsonPath: $.BPA.documents.*.additionalDetails
               type: JSON
               dbType: JSONB
+            - jsonPath: $.BPA.documents.*.status
             - jsonPath: $.BPA.auditDetails.lastModifiedBy
             - jsonPath: $.BPA.auditDetails.lastModifiedTime
 
@@ -105,7 +108,7 @@ serviceMaps:
       fromTopic: update-bpa-workflow
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO eg_bpa_document(id, documentType, fileStoreId, buildingplanid, documentUid, additionalDetails, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = ?, fileStoreId = ?, additionalDetails = ?, lastmodifiedby = ?, lastmodifiedtime = ?;
+        - query: INSERT INTO eg_bpa_document(id, documentType, fileStoreId, buildingplanid, documentUid, additionalDetails, status, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET documenttype = ?, fileStoreId = ?, additionalDetails = ?, status = ?, lastmodifiedby = ?, lastmodifiedtime = ?;
           basePath: BPA.documents.*
           jsonMaps:
             - jsonPath: $.BPA.documents.*.id
@@ -116,6 +119,7 @@ serviceMaps:
             - jsonPath: $.BPA.documents.*.additionalDetails
               type: JSON
               dbType: JSONB
+            - jsonPath: $.BPA.documents.*.status
             - jsonPath: $.BPA.auditDetails.createdBy
             - jsonPath: $.BPA.auditDetails.lastModifiedBy
             - jsonPath: $.BPA.auditDetails.createdTime
@@ -125,6 +129,7 @@ serviceMaps:
             - jsonPath: $.BPA.documents.*.additionalDetails
               type: JSON
               dbType: JSONB
+            - jsonPath: $.BPA.documents.*.status
             - jsonPath: $.BPA.auditDetails.lastModifiedBy
             - jsonPath: $.BPA.auditDetails.lastModifiedTime
 
