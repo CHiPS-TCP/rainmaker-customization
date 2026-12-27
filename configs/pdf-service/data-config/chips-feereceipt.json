@@ -5,7 +5,7 @@
     "serviceName": "rainmaker-bpa",
     "version": "1.0.0",
     "baseKeyPath": "$.Payments.*",
-    "entityIdPath": "$.applicationNo",
+    "entityIdPath": "$.id",
     "isCommonTableBorderRequired": true,
     "mappings": [
       {
