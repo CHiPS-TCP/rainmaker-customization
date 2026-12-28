@@ -28,6 +28,26 @@ ReportDefinitions:
         type: string
         source: obpas_bpa
         total: false
+      - name: approval_rejection_date
+        label: Approval/Rejection Date
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: plot_area_as_per_site
+        label: Plot Area as per Site
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: days_in_current_stage
+        label: Days in Current Stage
+        type: string
+        source: obpas_bpa
+        total: false
+      - name: employee_side_days
+        label: Employee Side Days
+        type: number
+        source: obpas_bpa
+        total: false
     searchParams:
       - name: regionalOffice
         label: Regional Office / ULB
@@ -58,12 +78,45 @@ ReportDefinitions:
     query: >
       SELECT 
           b.applicationno AS file_number,
-          INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' ')) AS regional_office_name,
+          CASE
+              WHEN LOWER(SPLIT_PART(b.tenantid, '.', 2)) LIKE '%mc'
+              THEN INITCAP(
+                  REPLACE(
+                      REGEXP_REPLACE(LOWER(SPLIT_PART(b.tenantid, '.', 2)), 'mc$', ''),
+                      '_',
+                      ' '
+                  )
+              ) || ' Municipal Corporation'
+              ELSE INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' '))
+          END AS regional_office_name,
           TO_CHAR(
               TO_TIMESTAMP(sub.submission_time / 1000.0) AT TIME ZONE 'Asia/Kolkata',
               'DD-Mon-YYYY'
           ) AS submission_date_to_office,
-          INITCAP(REPLACE(b.status,'_',' ')) AS current_status
+          CASE
+              WHEN b.status = 'DOCUMENT_RESUBMISSION' THEN 'Resubmission'
+              ELSE INITCAP(REPLACE(b.status, '_', ' '))
+          END AS current_status,
+          CASE
+              WHEN b.status IN ('APPROVED', 'REJECTED')
+                   AND dec.decision_time IS NOT NULL
+              THEN TO_CHAR(
+                  TO_TIMESTAMP(dec.decision_time / 1000.0) AT TIME ZONE 'Asia/Kolkata',
+                  'DD-Mon-YYYY'
+              )
+              ELSE '-'
+          END AS approval_rejection_date,
+          COALESCE(NULLIF(b.additionaldetails->>'plotAreaAsPerSite', ''), '-') AS plot_area_as_per_site,
+          CASE
+              WHEN b.status IN (
+                  'DOCUMENT_RESUBMISSION',
+                  'PENDING_PERMISSION_FEE',
+                  'APPROVED',
+                  'REJECTED'
+              ) THEN '-'
+              ELSE COALESCE(cs.current_stage_weekdays::text, '0')
+          END AS days_in_current_stage,
+          COALESCE(ed.total_employee_weekdays, 0) AS employee_side_days
       FROM eg_bpa_buildingplan b
       INNER JOIN (
           SELECT 
@@ -78,11 +131,92 @@ ReportDefinitions:
           GROUP BY wf.businessid
       ) sub 
           ON sub.businessid = b.applicationno
+      LEFT JOIN (
+          SELECT
+              wf.businessid,
+              MAX(wf.createdtime) AS decision_time
+          FROM eg_wf_processinstance_v2 wf
+          JOIN eg_wf_state_v2 s
+              ON s.uuid = wf.status
+          WHERE wf.businessid LIKE '%BP1%'
+            AND s.applicationstatus IN ('APPROVED', 'REJECTED')
+          GROUP BY wf.businessid
+      ) dec
+          ON dec.businessid = b.applicationno
+      LEFT JOIN (
+          SELECT
+              wi.businessid,
+              COUNT(DISTINCT d_series::date) AS total_employee_weekdays
+          FROM (
+              SELECT
+                  wf.businessid,
+                  s.applicationstatus,
+                  wf.createdtime AS stage_start_ms,
+                  COALESCE(
+                      LEAD(wf.createdtime) OVER (PARTITION BY wf.businessid ORDER BY wf.createdtime),
+                      (EXTRACT(EPOCH FROM NOW()) * 1000)::bigint
+                  ) AS stage_end_ms
+              FROM eg_wf_processinstance_v2 wf
+              JOIN eg_wf_state_v2 s
+                  ON s.uuid = wf.status
+              JOIN (
+                  SELECT
+                      wf2.businessid,
+                      MIN(wf2.createdtime) AS submission_time
+                  FROM eg_wf_processinstance_v2 wf2
+                  JOIN eg_wf_state_v2 s2
+                      ON s2.uuid = wf2.status
+                  WHERE wf2.businessid LIKE '%BP1%'
+                    AND wf2.action = 'PAY'
+                    AND s2.applicationstatus = 'L1_VERIFICATION'
+                  GROUP BY wf2.businessid
+              ) es
+                  ON es.businessid = wf.businessid
+              WHERE wf.businessid LIKE '%BP1%'
+                AND wf.createdtime >= es.submission_time
+          ) wi
+          CROSS JOIN LATERAL generate_series(
+              (TO_TIMESTAMP(wi.stage_start_ms / 1000.0) AT TIME ZONE 'Asia/Kolkata')::date,
+              (TO_TIMESTAMP(wi.stage_end_ms / 1000.0) AT TIME ZONE 'Asia/Kolkata')::date,
+              INTERVAL '1 day'
+          ) AS d_series
+          WHERE EXTRACT(ISODOW FROM d_series) < 6
+            AND wi.applicationstatus NOT IN (
+                'DOCUMENT_RESUBMISSION',
+                'PENDING_PERMISSION_FEE',
+                'APPROVED',
+                'REJECTED'
+            )
+          GROUP BY wi.businessid
+      ) ed
+          ON ed.businessid = b.applicationno
+      LEFT JOIN (
+          SELECT
+              cur.businessid,
+              COUNT(DISTINCT d_cur::date) AS current_stage_weekdays
+          FROM (
+              SELECT
+                  wf.businessid,
+                  MAX(wf.createdtime) AS current_stage_start_ms
+              FROM eg_wf_processinstance_v2 wf
+              WHERE wf.businessid LIKE '%BP1%'
+              GROUP BY wf.businessid
+          ) cur
+          CROSS JOIN LATERAL generate_series(
+              (TO_TIMESTAMP(cur.current_stage_start_ms / 1000.0) AT TIME ZONE 'Asia/Kolkata')::date,
+              (NOW() AT TIME ZONE 'Asia/Kolkata')::date,
+              INTERVAL '1 day'
+          ) AS d_cur
+          WHERE EXTRACT(ISODOW FROM d_cur) < 6
+          GROUP BY cur.businessid
+      ) cs
+          ON cs.businessid = b.applicationno
       WHERE b.applicationno LIKE '%BP1%'
         AND b.tenantid != 'cg.testing'
         AND b.status NOT IN (
             'CITIZEN_APPROVAL_INPROCESS',
             'INITIATED',
+            'INPROGRESS',
             'PENDING_APPLICATION_FEE'
         )
         AND (b.additionaldetails::text NOT LIKE '%ismigrationtrue%' OR b.additionaldetails IS NULL)
