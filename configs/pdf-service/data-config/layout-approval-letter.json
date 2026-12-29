@@ -190,6 +190,20 @@
                 }
               },
               {
+                "variable": "var_additionalConditions",
+                "value": {
+                  "path": "$.applicationData.layoutDetails.additionalDetails.additionalConditions[*]"
+                },
+                "type": "array",
+                "format": {
+                  "type": "string",
+                  "scema": [
+                    { "variable": "text", "value": "text" },
+                    { "variable": "index", "value": "index" }
+                  ]
+                }
+              },
+              {
                 "variable": "var_pratilipi",
                 "value": {
                   "path": "$.applicationData.layoutDetails.additionalDetails.pratilipi[*]"
