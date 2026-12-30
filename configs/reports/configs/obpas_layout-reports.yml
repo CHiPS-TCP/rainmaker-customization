@@ -177,6 +177,25 @@ ReportDefinitions:
               INTERVAL '1 day'
           ) AS d_series
           WHERE EXTRACT(ISODOW FROM d_series) < 6
+            AND d_series::date NOT IN (
+              DATE '2026-04-03', DATE '2026-04-14',
+              DATE '2026-05-01', DATE '2026-05-27',
+              DATE '2026-06-26', DATE '2026-06-29',
+              DATE '2026-08-12', DATE '2026-08-26', DATE '2026-08-28',
+              DATE '2026-09-04', DATE '2026-09-14',
+              DATE '2026-10-02', DATE '2026-10-20',
+              DATE '2026-11-24',
+              DATE '2026-12-18', DATE '2026-12-25',
+              DATE '2027-01-22', DATE '2027-01-26',
+              DATE '2027-03-10', DATE '2027-03-22', DATE '2027-03-26',
+              DATE '2027-04-02', DATE '2027-04-14', DATE '2027-04-15', DATE '2027-04-19',
+              DATE '2027-05-17', DATE '2027-05-20',
+              DATE '2027-06-16', DATE '2027-06-18',
+              DATE '2027-08-02', DATE '2027-08-09', DATE '2027-08-17', DATE '2027-08-25',
+              DATE '2027-09-03',
+              DATE '2027-10-29',
+              DATE '2027-11-04'
+            )
             AND wi.applicationstatus NOT IN (
                 'DOCUMENT_RESUBMISSION',
                 'PENDING_PERMISSION_FEE',
@@ -204,6 +223,25 @@ ReportDefinitions:
               INTERVAL '1 day'
           ) AS d_cur
           WHERE EXTRACT(ISODOW FROM d_cur) < 6
+            AND d_cur::date NOT IN (
+              DATE '2026-04-03', DATE '2026-04-14',
+              DATE '2026-05-01', DATE '2026-05-27',
+              DATE '2026-06-26', DATE '2026-06-29',
+              DATE '2026-08-12', DATE '2026-08-26', DATE '2026-08-28',
+              DATE '2026-09-04', DATE '2026-09-14',
+              DATE '2026-10-02', DATE '2026-10-20',
+              DATE '2026-11-24',
+              DATE '2026-12-18', DATE '2026-12-25',
+              DATE '2027-01-22', DATE '2027-01-26',
+              DATE '2027-03-10', DATE '2027-03-22', DATE '2027-03-26',
+              DATE '2027-04-02', DATE '2027-04-14', DATE '2027-04-15', DATE '2027-04-19',
+              DATE '2027-05-17', DATE '2027-05-20',
+              DATE '2027-06-16', DATE '2027-06-18',
+              DATE '2027-08-02', DATE '2027-08-09', DATE '2027-08-17', DATE '2027-08-25',
+              DATE '2027-09-03',
+              DATE '2027-10-29',
+              DATE '2027-11-04'
+            )
           GROUP BY cur.businessid
       ) cs
           ON cs.businessid = l.applicationno
