@@ -124,25 +124,6 @@
       },
 
       {
-        "text": "परिशिष्ट घ",
-        "alignment": "center",
-        "bold": true,
-        "margin": [0, 0, 0, -2]
-      },
-      {
-        "text": ["(नियम 27)"],
-        "alignment": "center",
-        "bold": true,
-        "margin": [0, 0, 0, 2]
-      },
-
-      {
-        "text": "भवन के विकास/भवन की अनुज्ञा स्वीकृति करने या उसकी अस्वीकृति के लिए प्रारूप",
-        "alignment": "center",
-        "bold": true,
-        "margin": [0, 0, 0, 0]
-      },
-      {
         "columns": [
           {
             "stack": [
