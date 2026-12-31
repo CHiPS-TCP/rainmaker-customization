@@ -1,0 +1,367 @@
+---
+ReportDefinitions:
+  - reportName: MigratedRecordsReport
+    summary: Migrated BPA and Layout Applications Report for Chhattisgarh
+    version: 1.0.0
+    moduleName: rainmaker-obpas_migrated
+    additionalConfig:
+      print:
+        pdfPageSize: A4
+    sourceColumns:
+      - name: service_type
+        label: Service Type
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: file_number
+        label: File Number
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: regional_office_name
+        label: Regional Office / ULB
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: status
+        label: Status
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: created_date
+        label: Created Date
+        type: string
+        source: obpas_migrated
+        total: false
+    searchParams:
+      - name: serviceType
+        label: Service Type
+        type: singlevaluelist
+        pattern: ''
+        source: obpas_migrated
+        isMandatory: true
+        searchClause: ''
+        defaultValue:
+          BPA: BPA
+          Layout: Layout
+      - name: regionalOffice
+        label: Regional Office / ULB
+        type: singlevaluelist
+        pattern: http://egov-mdms-service:8080/egov-mdms-service/v1/_get?tenantId=$tenantid&moduleName=tenant&masterName=tenants|$.MdmsRes.tenant.tenants.*.code|$.MdmsRes.tenant.tenants.*.name
+        source: obpas_migrated
+        wrapper: true
+        isMandatory: false
+        searchClause: AND raw_tenantid = $regionalOffice
+      - name: fromDate
+        label: From Date
+        type: epoch
+        source: obpas_migrated
+        isMandatory: false
+        searchClause: AND raw_createdtime >= $fromDate
+      - name: toDate
+        label: To Date
+        type: epoch
+        source: obpas_migrated
+        isMandatory: false
+        searchClause: AND raw_createdtime <= $toDate
+    query: >
+      SELECT
+          service_type,
+          file_number,
+          regional_office_name,
+          status,
+          created_date
+      FROM (
+          SELECT
+              'BPA' AS service_type,
+              b.applicationno AS file_number,
+              CASE
+                  WHEN LOWER(SPLIT_PART(b.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(b.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE
+                  WHEN b.status = 'DOCUMENT_RESUBMISSION' THEN 'Resubmission'
+                  ELSE INITCAP(REPLACE(b.status, '_', ' '))
+              END AS status,
+              TO_CHAR(
+                  TO_TIMESTAMP(b.createdtime / 1000.0) AT TIME ZONE 'Asia/Kolkata',
+                  'DD-Mon-YYYY'
+              ) AS created_date,
+              b.tenantid AS raw_tenantid,
+              b.createdtime AS raw_createdtime
+          FROM eg_bpa_buildingplan b
+          WHERE b.additionaldetails->>'isMigrationTrue' = 'true'
+            AND b.tenantid != 'cg.testing'
+            AND $serviceType = 'BPA'
+
+          UNION ALL
+
+          SELECT
+              'Layout' AS service_type,
+              l.applicationno AS file_number,
+              CASE
+                  WHEN LOWER(SPLIT_PART(l.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(l.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE
+                  WHEN l.applicationstatus = 'DOCUMENT_RESUBMISSION' THEN 'Resubmission'
+                  ELSE INITCAP(REPLACE(l.applicationstatus, '_', ' '))
+              END AS status,
+              TO_CHAR(
+                  TO_TIMESTAMP(l.createdtime / 1000.0) AT TIME ZONE 'Asia/Kolkata',
+                  'DD-Mon-YYYY'
+              ) AS created_date,
+              l.tenantid AS raw_tenantid,
+              l.createdtime AS raw_createdtime
+          FROM eg_layout l
+          LEFT JOIN eg_layout_details d
+              ON d.layoutid = l.id
+          WHERE d.additionaldetails->>'isMigrationTrue' = 'true'
+            AND l.tenantid != 'cg.testing'
+            AND $serviceType = 'Layout'
+      ) combined_migrated
+      WHERE 1 = 1
+    orderby: ORDER BY raw_createdtime DESC
+
+
+
+
+  - reportName: MigratedCollectionsReport
+    summary: Migrated Collections Report for BPA and Layout services (pivoted by Application No)
+    version: 1.0.0
+    moduleName: rainmaker-obpas_migrated
+    additionalConfig:
+      print:
+        pdfPageSize: A4
+    sourceColumns:
+      - name: application_no
+        label: Application No
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: region
+        label: Region
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: PAY1
+        label: PAY1
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: PAY2
+        label: PAY2
+        type: string
+        source: obpas_migrated
+        total: false
+      - name: total_amount
+        label: Total Amount
+        type: string
+        source: obpas_migrated
+        total: false
+    searchParams:
+      - name: serviceType
+        label: Service Type
+        type: singlevaluelist
+        pattern: ''
+        source: obpas_migrated
+        isMandatory: true
+        searchClause: ''
+        defaultValue:
+          BPA: BPA
+          Layout: Layout
+    query: >
+      SELECT
+          application_no,
+          regional_office_name AS region,
+          COALESCE(TO_CHAR(SUM(pay1_amount), 'FM999999999990.00'), '-') AS "PAY1",
+          COALESCE(TO_CHAR(SUM(pay2_amount), 'FM999999999990.00'), '-') AS "PAY2",
+          COALESCE(
+              TO_CHAR(
+                  COALESCE(SUM(pay1_amount), 0) + COALESCE(SUM(pay2_amount), 0),
+                  'FM999999999990.00'
+              ),
+              '-'
+          ) AS total_amount
+      FROM (
+          SELECT
+              'BPA' AS service_type,
+              b.applicationno AS application_no,
+              CASE
+                  WHEN LOWER(SPLIT_PART(b.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(b.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE WHEN pd.businessservice = 'BPA.PAY1' THEN p.totalamountpaid ELSE NULL END AS pay1_amount,
+              CASE WHEN pd.businessservice = 'BPA.PAY2' THEN p.totalamountpaid ELSE NULL END AS pay2_amount,
+              b.tenantid AS raw_tenantid,
+              p.transactiondate AS raw_transactiondate
+          FROM eg_bpa_buildingplan b
+          INNER JOIN egcl_bill bl
+              ON bl.consumercode = b.applicationno
+             AND bl.tenantid = b.tenantid
+          INNER JOIN egcl_paymentdetail pd
+              ON pd.billid = bl.id
+          INNER JOIN egcl_payment p
+              ON p.id = pd.paymentid
+          WHERE b.additionaldetails->>'isMigrationTrue' = 'true'
+            AND b.tenantid != 'cg.testing'
+            AND p.paymentstatus = 'DEPOSITED'
+            AND pd.businessservice IN ('BPA.PAY1', 'BPA.PAY2')
+            AND $serviceType = 'BPA'
+
+          UNION ALL
+
+          SELECT
+              'BPA' AS service_type,
+              b.applicationno AS application_no,
+              CASE
+                  WHEN LOWER(SPLIT_PART(b.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(b.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(b.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE
+                  WHEN LOWER(COALESCE(r->>'feeType', r->>'PaymentType', '')) IN ('processing fees', 'application fees', 'processing_fee', 'application_fee')
+                  THEN NULLIF(r->>'PaymentAmount', '')::numeric
+                  ELSE NULL
+              END AS pay1_amount,
+              CASE
+                  WHEN LOWER(COALESCE(r->>'feeType', r->>'PaymentType', '')) NOT IN ('processing fees', 'application fees', 'processing_fee', 'application_fee')
+                  THEN NULLIF(r->>'PaymentAmount', '')::numeric
+                  ELSE NULL
+              END AS pay2_amount,
+              b.tenantid AS raw_tenantid,
+              (EXTRACT(EPOCH FROM TO_TIMESTAMP(r->>'PaymentDate', 'YYYY-MM-DD HH24:MI:SS')) * 1000)::bigint AS raw_transactiondate
+          FROM eg_bpa_buildingplan b
+          CROSS JOIN LATERAL jsonb_array_elements(
+              CASE
+                  WHEN jsonb_typeof(b.additionaldetails->'collectionDetails'->'receipts') = 'array'
+                  THEN b.additionaldetails->'collectionDetails'->'receipts'
+                  ELSE '[]'::jsonb
+              END
+          ) AS r
+          WHERE b.additionaldetails->>'isMigrationTrue' = 'true'
+            AND b.tenantid != 'cg.testing'
+            AND COALESCE((r->>'IsWithdrawn')::int, 0) = 0
+            AND NOT EXISTS (
+                SELECT 1
+                FROM egcl_paymentdetail pd_chk
+                WHERE pd_chk.receiptnumber = r->>'ReceiptNo'
+            )
+            AND $serviceType = 'BPA'
+
+          UNION ALL
+
+          SELECT
+              'Layout' AS service_type,
+              l.applicationno AS application_no,
+              CASE
+                  WHEN LOWER(SPLIT_PART(l.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(l.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE WHEN pd.businessservice = 'LAYOUT.PAY1' THEN p.totalamountpaid ELSE NULL END AS pay1_amount,
+              CASE WHEN pd.businessservice = 'LAYOUT.PAY2' THEN p.totalamountpaid ELSE NULL END AS pay2_amount,
+              l.tenantid AS raw_tenantid,
+              p.transactiondate AS raw_transactiondate
+          FROM eg_layout l
+          INNER JOIN eg_layout_details d
+              ON d.layoutid = l.id
+          INNER JOIN egcl_bill bl
+              ON bl.consumercode = l.applicationno
+             AND bl.tenantid = l.tenantid
+          INNER JOIN egcl_paymentdetail pd
+              ON pd.billid = bl.id
+          INNER JOIN egcl_payment p
+              ON p.id = pd.paymentid
+          WHERE d.additionaldetails->>'isMigrationTrue' = 'true'
+            AND l.tenantid != 'cg.testing'
+            AND p.paymentstatus = 'DEPOSITED'
+            AND pd.businessservice IN ('LAYOUT.PAY1', 'LAYOUT.PAY2')
+            AND $serviceType = 'Layout'
+
+          UNION ALL
+
+          SELECT
+              'Layout' AS service_type,
+              l.applicationno AS application_no,
+              CASE
+                  WHEN LOWER(SPLIT_PART(l.tenantid, '.', 2)) LIKE '%mc'
+                  THEN INITCAP(
+                      REPLACE(
+                          REGEXP_REPLACE(LOWER(SPLIT_PART(l.tenantid, '.', 2)), 'mc$', ''),
+                          '_',
+                          ' '
+                      )
+                  ) || ' Municipal Corporation'
+                  ELSE INITCAP(REPLACE(SPLIT_PART(l.tenantid, '.', 2), '_', ' '))
+              END AS regional_office_name,
+              CASE
+                  WHEN LOWER(COALESCE(r->>'feeType', r->>'PaymentType', '')) IN ('processing fees', 'application fees', 'processing_fee', 'application_fee')
+                  THEN NULLIF(r->>'PaymentAmount', '')::numeric
+                  ELSE NULL
+              END AS pay1_amount,
+              CASE
+                  WHEN LOWER(COALESCE(r->>'feeType', r->>'PaymentType', '')) NOT IN ('processing fees', 'application fees', 'processing_fee', 'application_fee')
+                  THEN NULLIF(r->>'PaymentAmount', '')::numeric
+                  ELSE NULL
+              END AS pay2_amount,
+              l.tenantid AS raw_tenantid,
+              (EXTRACT(EPOCH FROM TO_TIMESTAMP(r->>'PaymentDate', 'YYYY-MM-DD HH24:MI:SS')) * 1000)::bigint AS raw_transactiondate
+          FROM eg_layout l
+          INNER JOIN eg_layout_details d
+              ON d.layoutid = l.id
+          CROSS JOIN LATERAL jsonb_array_elements(
+              CASE
+                  WHEN jsonb_typeof(d.additionaldetails->'collectionDetails'->'receipts') = 'array'
+                  THEN d.additionaldetails->'collectionDetails'->'receipts'
+                  ELSE '[]'::jsonb
+              END
+          ) AS r
+          WHERE d.additionaldetails->>'isMigrationTrue' = 'true'
+            AND l.tenantid != 'cg.testing'
+            AND COALESCE((r->>'IsWithdrawn')::int, 0) = 0
+            AND NOT EXISTS (
+                SELECT 1
+                FROM egcl_paymentdetail pd_chk
+                WHERE pd_chk.receiptnumber = r->>'ReceiptNo'
+            )
+            AND $serviceType = 'Layout'
+      ) combined_collections
+      WHERE 1 = 1
+      GROUP BY
+          application_no,
+          regional_office_name
+    orderby: ORDER BY application_no ASC
