@@ -18,6 +18,12 @@
                 }
               },
               {
+                "variable": "currentDate",
+                "value": {
+                  "path": "$.applicationData.currentDate"
+                }
+              },
+              {
                 "variable": "approvalNo",
                 "value": {
                   "path": "$.applicationData.approvalNo"
@@ -33,6 +39,20 @@
                 "variable": "var_pratilipi",
                 "value": {
                   "path": "$.applicationData.layoutDetails.additionalDetails.pratilipi[*]"
+                },
+                "type": "array",
+                "format": {
+                  "type": "string",
+                  "scema": [
+                    { "variable": "text", "value": "text" },
+                    { "variable": "index", "value": "index" }
+                  ]
+                }
+              },
+              {
+                "variable": "var_additionalConditions",
+                "value": {
+                  "path": "$.applicationData.layoutDetails.additionalDetails.additionalConditions[*]"
                 },
                 "type": "array",
                 "format": {
@@ -832,6 +852,10 @@
                   {
                     "variable": "name_hindi",
                     "value": "$.MdmsRes.tenant.tenants[0].city.nameHindi"
+                  },
+                  {
+                    "variable": "name_hindi_seal",
+                    "value": "$.MdmsRes.tenant.tenants[0].city.nameHindiSeal"
                   },
                   {
                     "variable": "municipality_name_hindi",

@@ -124,7 +124,14 @@
         "margin": [-10, -3, 0, 5]
       },
 
-            {
+      {
+        "columns": [
+          { "width": "*", "text": [ { "text": "क्रमांक ", "bold": true }, { "text": "{{approvalNo}}", "decoration": "underline", "decorationStyle": "dotted" } ] },
+          { "width": "auto", "text": [ { "text": "दिनांक ", "bold": true }, { "text": "{{currentDate}}" } ], "alignment": "right" }
+        ],
+        "margin": [0, 0, 0, 10]
+      },
+      {
         "columns": [
           {
             "stack": [
@@ -139,14 +146,14 @@
           },
           {
             "image": "{{qrCode}}",
-            "alignment": "left",
+            "alignment": "right",
             "width": 60,
             "height": 60,
             "margin": [0, 0, 0, 0]
           }
         ],
 
-        "margin": [0, 0, 0, 0]
+        "margin": [0, 0, 0, 20]
       },
       {
         "stack": [
@@ -201,68 +208,24 @@
         "margin": [0, 0, 0, 10]
       },
       {
-        "stack": [
-          { "text": "कार्यालय स्टाम्प", "bold": true , "margin":[0 ,0 ,35,0]},
-          { "text": "कार्यालय ( पत्र व्यवहार )" , "margin":[0 ,0 ,0,0], "bold": true },
-          { "text": "क्रमांक: {{approvalNo}}" , "margin":[0 ,0 ,0,0], "bold": true },
-          { "text": "दिनांक : {{otpverifieddate}}" , "margin":[0 ,0 ,0,0], "bold": true }
-        ],
-        "width": "*",
-        "margin": [0,0,30,0]
+        "table": {
+          "widths": [30, "*"],
+          "body": [
+            "{{#var_additionalConditions}}[{ \"text\": \"{{index}}\", \"style\": \"receipt-table-value\", \"margin\": [5, 0, 0, 0] },{ \"text\": \"{{text}}\", \"style\": \"receipt-table-value\", \"margin\": [5, 0, 0, 0] }]{{/var_additionalConditions}}"
+          ]
+        },
+        "layout": "noBorders",
+        "margin": [0, 0, 0, 10]
       },
       {
         "id": "dsc-seal-joint-director",
         "stack": [
-          { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 30, 0] },
-          { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] }
+          { "text": "{{officer_desig_hindi}}", "bold": true },
+          { "text": "नगर तथा ग्राम निवेश," },
+          { "text": "{{municipality_name_hindi}}, {{name_hindi_seal}} (छ.ग.)" }
         ],
-        "width": "*",
-        "margin": [0,0,30,0],
-        "alignment": "right"
-      },
-      {
-        "columns": [
-          {
-            "width": "auto",
-            "alignment": "left",
-            "stack": [
-              {
-                "text": [
-                  "क्रमांक : ",
-                  { "text": "{{approvalNo}}", "bold": true }
-                ]
-              },
-              {
-                "text": [
-                  "दिनांक : ",
-                  { "text": "{{otpverifieddate}}", "bold": true }
-                ]
-              }
-            ]
-          },
-          {
-            "width": "*",
-            "alignment": "right",
-            "stack": [
-              {
-                "text": 
-                  "प्राधिकारी के हस्ताक्षर................"
-                
-              },
-              {
-                "text": 
-                  "नाम तथा पदनाम................"
-                
-              },
-              {
-                "text": 
-                  "प्राधिकारी का पता................"
-                
-              }
-            ],
-            "margin": [0, 0, 0, 0]
-          }
-        ]
+        "alignment": "right",
+        "margin": [0, 12, 0, 12]
       },
       {
         "text": [
@@ -292,7 +255,8 @@
         "id": "dsc-seal-director",
         "stack": [
           { "text": "{{officer_desig_hindi}}", "bold": true, "margin": [0, 0, 30, 0] },
-          { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] }
+          { "text": "नगर तथा ग्राम निवेश,", "margin": [0, 0, 0, 0] },
+          { "text": "{{municipality_name_hindi}}, {{name_hindi_seal}} (छ.ग.)" }
         ],
         "width": "*",
         "alignment": "right",
